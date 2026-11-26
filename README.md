@@ -113,7 +113,13 @@ Todos los errores responden `{ "estado", "mensaje", "errores", "fecha" }`.
 - **Contraseñas con BCrypt**, nunca en texto plano ni en las respuestas.
 - **CORS** limitado al frontend (`app.cors.origenes`). Secreto JWT por variable de entorno `JWT_SECRETO`.
 
-## Pruebas de integración
+## Pruebas (38, todas en verde en GitHub Actions)
+
+| Carpeta | Pruebas | Qué revisan |
+|---|---|---|
+| `bd/` | 15 | Capa de base de datos: CRUD real contra H2, consultas de los repositorios, correo único, campos obligatorios, cascada orden → detalle, llave foránea usuario → órdenes, rol guardado como texto, contraseñas BCrypt, datos iniciales |
+| `integracion/` | 22 | API completa con MockMvc (ver abajo) |
+| raíz | 1 | Validación del RUN (módulo 11) |
 
 `src/test/java/.../integracion/` levanta la aplicación completa (seguridad + controllers + services + JPA + H2
 en memoria) y la recorre con peticiones HTTP simuladas (MockMvc). Antes de cada prueba la BD vuelve a los
